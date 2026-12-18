@@ -4,3 +4,5 @@ node_modules/
 .native-test/
 build-local.json
 __pycache__/
+
+.npm-preview/

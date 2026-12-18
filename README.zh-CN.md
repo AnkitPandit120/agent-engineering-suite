@@ -1,12 +1,24 @@
-# Agent Engineering Suite
+# Agent 工程工具箱（Agent Engineering Suite）
 
 [English](README.md)
 
 [阅读完整介绍](https://hpoenixf.com/eff-agent-article/articles/agent-engineering-suite) · [English introduction](https://hpoenixf.com/eff-agent-article/en/articles/agent-engineering-suite)
 
-把澄清决策、Spec 推进、History、架构深化、代码审查、文档维护、成熟度评分与 Roadmap 跟踪放在一个可复用的研发套件里。
+任务已经打勾，引用的证据文件真的在吗？**Agent 工程工具箱**给开发者和 AI 编程助手提供可以单独使用的工具。先跑一次检查，想用哪个模块再装哪个。
 
-**同一份核心源码，两种交付形式；Skill 与 Codex 插件都支持单模块和整套安装。** 单模块不依赖编排入口，不绑定私人账号。
+## 不用 Key，先验一条任务
+
+在仓库根目录，使用 Node **>=26.11.1 <27**，不需要 `npm install`：
+
+```sh
+node bin/agent-engineering-suite.mjs demo
+```
+
+这是原有的 `spec-flow` 检查器。它读取一条虚构的已完成任务、对应的观察记录和本地证据文件。输出 `"issues": []`、`"structuralOnly": true`，说明三者对得上；`"semanticQuality": "unverified"` 意味着它没有评判结果好不好。示例不改文件、不调用模型、不连数据库，也不安装插件。
+
+**想用 npm？** `npm run pack:preview` 把这一个模块打成**本地预览包**。按[空目录安装说明](docs/npm-preview.md)试用，无须 npm 账号；这一步不会发布到公共 npm。原有独立 Skill、Codex 插件的单模块／整套安装方式不变。[人和 AI 都可以从一次有正反例的小贡献开始](CONTRIBUTING.md)。
+
+**三个项目怎么选：** 想体验应用，去 [Fundlix](https://github.com/hpoenixf/fundlix)；想把一次需求、改动和验收证据串起来，用这个工具箱；想评价 Agent 保存下来的回答，去 [Fundlix Eval](https://github.com/hpoenixf/fundlix-eval)。三者不要求一起安装。
 
 ## 安装 Codex 插件
 
