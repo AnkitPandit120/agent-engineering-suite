@@ -4,9 +4,21 @@
 
 [Read the complete introduction](https://hpoenixf.com/eff-agent-article/en/articles/agent-engineering-suite) · [中文介绍](https://hpoenixf.com/eff-agent-article/articles/agent-engineering-suite)
 
-A practical, evidence-driven engineering toolkit: clarify decisions, execute specifications, preserve history, deepen architecture, review changes, maintain docs, assess maturity and track a roadmap.
+A task is marked done. Does the cited evidence file exist? **Agent Engineering Suite** gives people and coding agents standalone tools for questions like this. Start with one read-only check; add a Skill or plugin only if you need it.
 
-**One source, two forms. Install one module or the complete suite as standalone Skills or Codex plugins.** Modules do not require the workflow router or private services.
+## Try one check without a key or an account
+
+From a checkout, using Node **>=26.11.1 <27** (no install step):
+
+```sh
+node bin/agent-engineering-suite.mjs demo
+```
+
+This runs the actual `spec-flow` linter against a fictional checked-off task, an observation and its local artifact. Look for `"issues": []` and `"structuralOnly": true`. `"semanticQuality": "unverified"` is intentional: a file exists, but the check does not establish that the work is good. No model call, database, file change or plugin installation.
+
+**Prefer npm?** `npm run pack:preview` builds a **local**, single-module tarball. [Install it into an empty project](docs/npm-preview.md); nothing is published to the npm registry by this project as part of the preview. The full suite and individual modules remain available as standalone Skills or Codex plugins. [Contribute one small, testable change](CONTRIBUTING.md).
+
+[Fundlix](https://github.com/hpoenixf/fundlix) is the application; use this suite to plan and review engineering changes. Use [Fundlix Eval](https://github.com/hpoenixf/fundlix-eval) to evaluate saved agent answers. The three projects are complementary, not installation dependencies.
 
 ## Modules
 
@@ -38,7 +50,7 @@ codex plugin add agent-engineering-suite@agent-engineering-suite
 
 ## Build and inspect
 
-Use Node 26.11.1; no dependency installation is required.
+Use Node >=26.11.1 <27; no dependency installation is required.
 
 ```sh
 node scripts/build.mjs
