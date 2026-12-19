@@ -1,22 +1,43 @@
 #!/usr/bin/env node
-import {fileURLToPath} from 'node:url';
-import {lint} from '../skills/aes-spec-flow/toolkit/src/evidence.mjs';
+import {existsSync, readFileSync} from 'node:fs';
+import {triage, recovery} from '../lib/operations.mjs';
+
+// Only load a companion example when the matching checkout contains it.
+// The standalone npm preview continues to package bin/spec-flow.mjs alone.
+const commands = new Map([
+  ['incident', {run: triage, summary: 'Group production failures and identify outstanding checks.'}],
+  ['recovery', {run: recovery, summary: 'Review a saved job without retrying or sending anything.'}]
+]);
+const work = new URL('../examples/work-overlap/compare.mjs', import.meta.url);
+const release = new URL('../examples/release-evidence/review.mjs', import.meta.url);
+if (existsSync(work)) commands.set('work', {
+  summary: 'Compare two declared scopes from a JSON pair.',
+  async run(pair) {
+    if (!Array.isArray(pair) || pair.length !== 2) throw Error('Expected two scope declarations');
+    return (await import(work)).compareScopes(...pair);
+  }
+});
+if (existsSync(release)) commands.set('release', {
+  summary: 'Check release evidence and process observations.',
+  async run(data) { return (await import(release)).review(data); }
+});
 
 const [command, ...args] = process.argv.slice(2);
-if (!command || command === '--help' || command === '-h') {
-  console.log(`agent-engineering-suite demo
-  Read-only structural check of a shipped fictional example. No key, account or network.
-agent-engineering-suite evidence --help
-  Use the existing spec-evidence CLI on changes in your own project.`);
-} else if (command === 'demo' && !args.length) {
-  const root = fileURLToPath(new URL('../skills/aes-spec-flow/toolkit/examples/', import.meta.url));
-  const result = lint({root, changesDir: 'changes', change: 'example', stage: 'apply'});
-  console.log(JSON.stringify(result, null, 2));
-  if (result.issues.length) process.exitCode = 1;
-} else if (command === 'evidence') {
-  process.argv.splice(2, 1);
-  await import('../skills/aes-spec-flow/toolkit/bin/spec-evidence.mjs');
+if (!commands.has(command)) {
+  await import('./spec-flow.mjs');
+  if (!command || ['--help', '-h'].includes(command)) {
+    for (const [name, entry] of commands) {
+      console.log('agent-engineering-suite ' + name + ' <local.json>\n  ' + entry.summary);
+    }
+  }
 } else {
-  console.error('Unknown command or demo arguments. See --help.');
-  process.exitCode = 1;
+  try {
+    if (args.length !== 1) throw Error('Expected one local JSON file');
+    const input = JSON.parse(readFileSync(args[0], 'utf8'));
+    console.log(JSON.stringify(await commands.get(command).run(input), null, 2));
+  } catch (error) {
+    console.error(error instanceof SyntaxError ? 'Invalid JSON input' :
+      error.code ? 'Cannot read input or module (' + error.code + ')' : error.message);
+    process.exitCode = 1;
+  }
 }

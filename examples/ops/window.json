@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "from": "2026-01-01T00:00:00Z",
+  "until": "2026-01-06T00:00:00Z",
+  "asOf": "2026-01-06T12:00:00Z",
+  "jobs": [
+    {
+      "id": "report-41",
+      "origin": "production",
+      "service": "worker",
+      "failures": [
+        {"attemptId": "a1", "at": "2026-01-02T10:00:00Z", "source": "trace-41-a1"},
+        {"attemptId": "a2", "at": "2026-01-02T10:06:00Z", "source": "trace-41-a2"}
+      ],
+      "fix": {"revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "sha256": "1111111111111111111111111111111111111111111111111111111111111111", "at": "2026-01-03T11:00:00Z", "source": "fix-1"},
+      "deployment": {
+        "id": "deployment-1", "environment": "production", "service": "worker", "state": "observed",
+        "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "sha256": "1111111111111111111111111111111111111111111111111111111111111111", "at": "2026-01-04T11:00:00Z", "source": "worker-receipt"
+      },
+      "recheck": {
+        "jobId": "report-41", "deploymentId": "deployment-1", "result": "passed",
+        "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "sha256": "1111111111111111111111111111111111111111111111111111111111111111", "at": "2026-01-04T12:00:00Z", "source": "review-41"
+      }
+    },
+    {
+      "id": "report-42",
+      "origin": "production",
+      "service": "scheduler",
+      "failures": [{"attemptId": "b1", "at": "2026-01-05T10:00:00Z", "source": "trace-42-b1"}],
+      "fix": {"revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "at": "2026-01-05T16:00:00Z", "source": "fix-2"},
+      "deployment": {
+        "environment": "production", "service": "scheduler", "state": "pending",
+        "revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "at": "2026-01-06T11:00:00Z", "source": "plan-42"
+      }
+    },
+    {
+      "id": "report-43", "origin": "unknown",
+      "failures": [{"attemptId": "c1", "at": "2026-01-01T12:00:00Z", "source": "trace-43-c1"}]
+    },
+    {
+      "id": "demo-1", "origin": "test",
+      "failures": [{"attemptId": "d1", "at": "2026-01-01T12:00:00Z", "source": "trace-demo-1"}]
+    }
+  ]
+}

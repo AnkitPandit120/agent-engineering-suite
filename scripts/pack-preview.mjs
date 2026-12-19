@@ -9,7 +9,7 @@ const kit = 'skills/aes-spec-flow/toolkit';
 const inputs = {
   'LICENSE': 'LICENSE',
   'README.md': 'packaging/npm/README.md',
-  'bin/agent-engineering-suite.mjs': 'bin/agent-engineering-suite.mjs',
+  'bin/agent-engineering-suite.mjs': 'bin/spec-flow.mjs',
 };
 for (const name of [
   'LICENSE', 'NOTICE.md', 'bin/spec-evidence.mjs', 'src/evidence.mjs', 'examples/check.txt',

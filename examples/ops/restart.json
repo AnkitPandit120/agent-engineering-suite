@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "jobId": "report-42",
+  "asOf": "2026-01-06T12:00:00Z",
+  "report": {"jobId": "report-42", "state": "readable", "source": "saved-report-42", "at": "2026-01-06T11:30:00Z"},
+  "execution": {"jobId": "report-42", "state": "interrupted", "source": "worker-log-42", "at": "2026-01-06T11:00:00Z"},
+  "delivery": {"jobId": "report-42", "state": "unknown", "source": "outbox-42", "at": "2026-01-06T11:20:00Z"}
+}
