@@ -17,7 +17,7 @@ Observed 2026-12-19 UTC at [3641b11](https://github.com/hpoenixf/agent-engineeri
 | ID · scope / 范围 | State · review owner / 验收角色 | Dependency and next step / 依赖与下一步 |
 |---|---|---|
 | [BL-101 · Local installation / 本地安装](https://github.com/hpoenixf/agent-engineering-suite/pull/2) | implementing · package maintainer / 打包维护者 | Review the preview matrix in #2 before changing compatibility guidance. 先复核已有 PR，完整构建的环境单独记录。 |
-| [BL-102 · Shared files / 多人写入](https://github.com/hpoenixf/agent-engineering-suite/issues/4) | candidate · workflow maintainer / 工作流维护者 | Agree on declared scope and unknowns using the [exercise](docs/handoff.md). 先明确哪些文件有人在改，资料不足时保留未知。 |
+| [BL-102 · Shared files / 多人写入](https://github.com/hpoenixf/agent-engineering-suite/issues/4) | spec_draft · workflow maintainer / 工作流维护者 | Review [the draft example](https://github.com/hpoenixf/agent-engineering-suite/pull/24) alongside the [exercise](docs/handoff.md). 先评审输入输出与未知情况，尚未接入 CLI。 |
 | [BL-103 · Reviewed retry / 失败后复核](https://github.com/hpoenixf/agent-engineering-suite/issues/5) | candidate · Spec Flow and History maintainers / 证据与历史维护者 | Map a retry to the [sample task](skills/aes-spec-flow/toolkit/examples/changes/example/tasks.md). 先复用现有记录格式，保留两次观察。 |
 
 BL-102 and BL-103 can start independently of BL-101 and of each other. 两个案例互不阻塞，也不用等 npm 发布。
@@ -28,11 +28,27 @@ BL-102 and BL-103 can start independently of BL-101 and of each other. 两个案
 - **BL-102** — Two writers declare the same base and overlapping files. Identify the shared path and the work that can continue. Disjoint scopes and missing information must yield different recommendations. No automatic claims or locks. 能区分重叠、互不重叠、信息不足三种情况，明确哪部分可以继续。
 - **BL-103** — A reviewer can find the failed attempt, the new revision, the replacement artifact and a separate decision. Presenting the old artifact must leave the new change awaiting review. 旧证据留档，不能拿它验收新版本。复核人应能追溯决定和理由。
 
-## Next / 后续判断
+## Delivery and operations / 交付与运维
 
-Seek a short report from a contributor using a different repository. Record the module, environment, first failure and recovery, with permission and without private logs. Use that evidence to decide which module merits a second packaged entry point. Public npm distribution needs a separate release decision and the [release checklist](skills/aes-workflow/references/handoff.md).
+These are planning targets. Each item below starts as a candidate. Its linked issue carries the acceptance criteria, example and review owner. The first stops are local packaging (v0.1, BL-101), handoff (v0.2, BL-102) and evidence review (v0.3, BL-103). Public distribution requires a separate release decision.
 
-下一步请其他项目的使用者记录首次遇到的障碍和解决办法。先看哪一个模块确有独立安装需求，再决定是否扩包。公开发布、自动认领、在线服务均未排期。
+版本号用于讨论先后顺序。以下事项均为候选，点开可查看验收标准、案例和负责角色。本地打包、协作和复核依次对应 v0.1、v0.2、v0.3。发版仍需单独确认。
+
+| Target / 目标 | Priority | Candidate / 候选 | First observation / 从哪里开始 |
+|---|---|---|---|
+| v0.3 | P0 | [BL-104 · Release evidence / 发布依据](https://github.com/hpoenixf/agent-engineering-suite/issues/10) | Reconcile candidate and artifact. 识别用错版本的预发记录。 |
+| v0.4 | P0 | [BL-105 · Runtime inventory / 运行版本](https://github.com/hpoenixf/agent-engineering-suite/issues/11) | Compare each service against BL-104. 单独核对 Web、Worker、定时服务。 |
+| v0.5 | P1 | [BL-106 · Incident triage / 故障跟进](https://github.com/hpoenixf/agent-engineering-suite/issues/12) | Link a failed job to its fix and recheck. 修复上线后仍要复核原问题。 |
+| v0.5 | P1 | [BL-107 · Recovery / 恢复判断](https://github.com/hpoenixf/agent-engineering-suite/issues/13) | Separate reading a report from retrying delivery. 结果未知时先查投递记录。 |
+| v0.5 | P1 | [BL-108 · Contributor coordination / 社区协作](https://github.com/hpoenixf/agent-engineering-suite/issues/14) | Reconcile claims and active PRs. 识别未分配但已有人接手的事项。 |
+| Later | P2 | [BL-109 · Engineering review / 研发复盘](https://github.com/hpoenixf/agent-engineering-suite/issues/15) | Explain one delay from recorded events. 用实际记录区分等待与返工。 |
+| v1.0 | P1 | [BL-110 · Portability / 可复用性](https://github.com/hpoenixf/agent-engineering-suite/issues/16) | Document adoption by two projects outside Fundlix. 记录两个外部项目的使用限制和改进。 |
+
+## Open contributions / 开放认领
+
+[Browse available issues](https://github.com/hpoenixf/agent-engineering-suite/issues?q=is%3Aopen%20is%3Aissue%20label%3A%22good%20first%20issue%22) · [Pick a task by difficulty](https://github.com/hpoenixf/agent-engineering-suite/issues/3) · [How to claim](CONTRIBUTING.md)
+
+Choose an explanation, a review exercise or an independent tool. Check comments and open PRs before editing. 三类任务均可独立完成。先查看留言和现有 PR，注明基线与拟改文件。核心接口由维护者协调，社区练习不阻塞发版。
 
 ## Updating this plan / 维护方式
 
@@ -43,3 +59,5 @@ This file records status. Use [the backlog workflow](skills/aes-roadmap/referenc
 | Date / 日期 | Owner / 角色 | Record / 记录 |
 |---|---|---|
 | 2026-12-19 | Suite maintainers / 维护者 | Initial observation at 3641b11. [#2](https://github.com/hpoenixf/agent-engineering-suite/pull/2) contains implementation and outstanding review. [#4](https://github.com/hpoenixf/agent-engineering-suite/issues/4) and [#5](https://github.com/hpoenixf/agent-engineering-suite/issues/5) propose independent exercises. 首次记录，尚未验收。 |
+| 2026-12-19 | Workflow maintainer / 工作流维护者 | BL-102 candidate → evaluated → ready_for_proposal → spec_draft. [Scope and acceptance](https://github.com/hpoenixf/agent-engineering-suite/issues/4) limit the proposal to declared files at one revision. [Draft](https://github.com/hpoenixf/agent-engineering-suite/pull/24) records inputs and examples. 待评审，尚未验收。 |
+| 2026-12-19 | Suite maintainers / 维护者 | Recorded BL-104–110 as candidates at the baseline above. See [#3](https://github.com/hpoenixf/agent-engineering-suite/issues/3) and the linked individual scopes. 交付、运维和跨项目验证进入候选池。 |
