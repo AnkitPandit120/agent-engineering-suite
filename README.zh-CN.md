@@ -22,6 +22,8 @@ node bin/agent-engineering-suite.mjs demo
 
 **三个项目怎么选：** 想体验应用，去 [Fundlix](https://github.com/hpoenixf/fundlix)；想把一次需求、改动和验收证据串起来，用这个工具箱；想评价 Agent 保存下来的回答，去 [Fundlix Eval](https://github.com/hpoenixf/fundlix-eval)。三者不要求一起安装。
 
+[试用源码版命令与社区示例](ROADMAP.md#checkout-examples)
+
 ## 按问题选模块
 
 | 你想弄清什么 | 从这里开始 |
