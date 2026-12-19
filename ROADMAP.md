@@ -30,9 +30,9 @@ BL-102 and BL-103 can start independently of BL-101 and of each other. 两个案
 
 ## Delivery and operations / 交付与运维
 
-These are planning targets. BL-104 and BL-105 share an offline prototype. The later items are candidates. Its linked issue carries the acceptance criteria, example and review owner. The first stops are local packaging (v0.1, BL-101), handoff (v0.2, BL-102) and evidence review (v0.3, BL-103). Public distribution requires a separate release decision.
+These are planning targets. BL-104 through BL-108 have offline prototypes under review. BL-109 and BL-110 remain candidates. Its linked issue carries the acceptance criteria, example and review owner. The first stops are local packaging (v0.1, BL-101), handoff (v0.2, BL-102) and evidence review (v0.3, BL-103). Public distribution requires a separate release decision.
 
-版本号用于讨论先后顺序。BL-104 与 BL-105 共享一个离线原型，其余事项仍为候选，点开可查看验收标准、案例和负责角色。本地打包、协作和复核依次对应 v0.1、v0.2、v0.3。发版仍需单独确认。
+版本号用于讨论先后顺序。BL-104 至 BL-108 的离线原型待评审，BL-109 与 BL-110 仍为候选，点开可查看验收标准、案例和负责角色。本地打包、协作和复核依次对应 v0.1、v0.2、v0.3。发版仍需单独确认。
 
 | Target / 目标 | Priority | Scope / 范围 | First observation / 从哪里开始 |
 |---|---|---|---|
@@ -46,10 +46,12 @@ These are planning targets. BL-104 and BL-105 share an offline prototype. The la
 
 ## Try the prototypes / 试用待评审原型
 
-Open each example at its own revision. These are independent review branches. Neither requires the other or a live account. 请从对应的提交查看和试用，当前主分支尚未包含这些示例。
+Open each example at its own revision. These are independent review branches. Each works independently without a live account. 请从对应的提交查看和试用，当前主分支尚未包含这些示例。
 
 - [Two writers, one shared file](https://github.com/hpoenixf/agent-engineering-suite/tree/810a776fd772f043ffb40d57c5d565de5edc032a/examples/work-overlap) · Compare declared scopes, then change one base revision. 基线不一致时应保留未知。
 - [One score, two candidates](https://github.com/hpoenixf/agent-engineering-suite/tree/4e6481bd90f0a35bef99a5267cfc5da0c6c94c7c/examples/release-evidence) · Compare the fictional rollout with the Fundlix 1.4.4 records. 两次公开评测得分相同，提交不同，无法由此判断线上版本。
+- [Incidents and recovery](https://github.com/hpoenixf/agent-engineering-suite/tree/d09fef1b82dfadb2674fed5a3a110e87ea56db09/examples/ops) · Identify the outstanding job and check whether its saved result is readable. 报告可读不代表可以重发。
+- [Contribution availability](https://github.com/hpoenixf/agent-engineering-suite/tree/5064c4269dcc72fd8a6c37285a6fbdef8fc20ebd/examples/contribution-availability) · Check open PRs and comments even when no one is assigned. 未分配负责人时，仍需检查认领留言与已有 PR。
 
 ## Open contributions / 开放认领
 
@@ -70,3 +72,5 @@ This file records status. Use [the backlog workflow](skills/aes-roadmap/referenc
 | 2026-12-19 | Suite maintainers / 维护者 | Recorded BL-104–110 as candidates at the baseline above. See [#3](https://github.com/hpoenixf/agent-engineering-suite/issues/3) and the linked individual scopes. 交付、运维和跨项目验证进入候选池。 |
 | 2026-12-19 | Workflow maintainer / 工作流维护者 | BL-102 spec_draft → implementing. [#24](https://github.com/hpoenixf/agent-engineering-suite/pull/24) at 810a776 passed three offline checks. Review of the declaration contract remains open. 三项离线检查通过，仍待评审。 |
 | 2026-12-19 | Release and operations maintainers / 发布与运维维护者 | BL-103–105 candidate → evaluated → ready_for_proposal → spec_draft → implementing. The linked issues scope the checks. [#26](https://github.com/hpoenixf/agent-engineering-suite/pull/26) at 4e6481b provides a shared input contract and nine offline checks. Review and acceptance remain open. 共用一份记录，未验证线上状态。 |
+| 2026-12-19 | Operations maintainer / 运维维护者 | BL-106–107 candidate → evaluated → ready_for_proposal → spec_draft → implementing. [#27](https://github.com/hpoenixf/agent-engineering-suite/pull/27) at d09fef1 covers scoped incident snapshots and recovery checks. Review remains open. 离线演练通过，未连接生产。 |
+| 2026-12-19 | Community maintainer / 社区维护者 | BL-108 candidate → evaluated → ready_for_proposal → spec_draft → implementing. [#28](https://github.com/hpoenixf/agent-engineering-suite/pull/28) at 5064c42 covers explicit claims, PRs and handbacks. Seven offline checks passed. 仅核对人工标注的快照，不自动认领。 |
