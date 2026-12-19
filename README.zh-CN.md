@@ -2,6 +2,8 @@
 
 [English](README.md)
 
+[研发路线图](ROADMAP.md) · [两张工单，同一个文件](docs/handoff.md) · [参与贡献](CONTRIBUTING.md)
+
 [阅读完整介绍](https://hpoenixf.com/eff-agent-article/articles/agent-engineering-suite) · [English introduction](https://hpoenixf.com/eff-agent-article/en/articles/agent-engineering-suite)
 
 任务已经打勾，引用的证据文件真的在吗？**Agent 工程工具箱**给开发者和 AI 编程助手提供可以单独使用的工具。先跑一次检查，想用哪个模块再装哪个。
@@ -20,6 +22,20 @@ node bin/agent-engineering-suite.mjs demo
 
 **三个项目怎么选：** 想体验应用，去 [Fundlix](https://github.com/hpoenixf/fundlix)；想把一次需求、改动和验收证据串起来，用这个工具箱；想评价 Agent 保存下来的回答，去 [Fundlix Eval](https://github.com/hpoenixf/fundlix-eval)。三者不要求一起安装。
 
+## 按问题选模块
+
+| 你想弄清什么 | 从这里开始 |
+|---|---|
+| 需求里还有哪个决定会改变方案？ | [grilling](skills/aes-grilling/SKILL.md) |
+| 谁维护接口，旧逻辑能否删除？ | [architecture](skills/aes-architecture/SKILL.md) |
+| 已完成的任务能找到对应证据吗？ | [spec-flow](skills/aes-spec-flow/SKILL.md) |
+| 代码规范和原需求分别满足了吗？ | [code-review](skills/aes-code-review/SKILL.md) |
+| 当时为什么做这个取舍？ | [history](skills/aes-history/SKILL.md) |
+| 哪份文档需要跟着源文件更新？ | [docs-maintenance](skills/aes-docs-maintenance/SKILL.md) |
+| 哪些能力还缺少依据？ | [maturity](skills/aes-maturity/SKILL.md) |
+| 谁负责下一步，验收还缺什么？ | [roadmap](skills/aes-roadmap/SKILL.md) |
+| 换一个人接手，要留下什么？ | [workflow](skills/aes-workflow/SKILL.md) |
+
 ## 安装 Codex 插件
 
 以下固定版本的远端 Git 安装路径已在 Linux、Codex CLI **0.163.0** 实测。这是已观测版本，不代表最低版本或所有平台兼容。
@@ -34,7 +50,7 @@ codex plugin add agent-engineering-suite@agent-engineering-suite
 
 [单模块／整套独立 Skill 安装与本地构建](docs/installation.md) · [远端安装回执](docs/verification/native-remote-install.json)
 
-先看英文首页的模块表、[安装方式](docs/installation.md)、[兼容与验证边界](docs/compatibility.md)和[来源记录](docs/provenance.md)。Node 26.11.1 下运行 `node scripts/build.mjs`、`node scripts/validate.mjs` 与 `node --test tests/*.test.mjs`。无需安装 npm 运行依赖。
+另见[安装方式](docs/installation.md)、[兼容与验证边界](docs/compatibility.md)和[来源记录](docs/provenance.md)。Node 26.11.1 下运行 `node scripts/build.mjs`、`node scripts/validate.mjs` 与 `node --test tests/*.test.mjs`。无需安装 npm 运行依赖。
 
 原 Spec/History 工具保留；成熟度默认通用量表，另提供通用改编的 24/28/16 维度离线计算器（新量表，不与历史评分比较），但不携带私人评分。Roadmap 独立安装，不凭评分自动完成任务。验收/发布/交接暂为明确边界的模板，不冒充自动化执行器。
 
