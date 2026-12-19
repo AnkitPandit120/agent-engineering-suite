@@ -6,7 +6,7 @@
 
 **换一个人或 Agent，不看上一段聊天，能否接着做？** 先让新人独立跑通一次检查，再让接手者知道哪里有人在改、失败发生在哪一版、还需要谁来判断。三个目标可以分别验证。
 
-## Baseline / 当前基线
+## Starting point / 起始基线
 
 Observed 2026-12-19 UTC at [3641b11](https://github.com/hpoenixf/agent-engineering-suite/tree/3641b11264356ae8609b6a8432611e485806a20b). Nine modules are available as [Skills and plugins](docs/installation.md). The [npm preview](docs/npm-preview.md) is a local Spec Flow tarball. The [existing handoff template](skills/aes-workflow/references/handoff.md) records decisions manually.
 
@@ -16,9 +16,9 @@ Observed 2026-12-19 UTC at [3641b11](https://github.com/hpoenixf/agent-engineeri
 
 | ID · scope / 范围 | State · review owner / 验收角色 | Dependency and next step / 依赖与下一步 |
 |---|---|---|
-| [BL-101 · Local installation / 本地安装](https://github.com/hpoenixf/agent-engineering-suite/pull/2) | implementing · package maintainer / 打包维护者 | Review the preview matrix in #2 before changing compatibility guidance. 先复核已有 PR，完整构建的环境单独记录。 |
-| [BL-102 · Shared files / 多人写入](https://github.com/hpoenixf/agent-engineering-suite/issues/4) | implementing · workflow maintainer / 工作流维护者 | Review [the scope comparison](https://github.com/hpoenixf/agent-engineering-suite/pull/24) alongside the [exercise](docs/handoff.md). 先评审输入输出与未知情况，尚未接入 CLI。 |
-| [BL-103 · Reviewed retry / 失败后复核](https://github.com/hpoenixf/agent-engineering-suite/issues/5) | implementing · Spec Flow and History maintainers / 证据与历史维护者 | Review the [retained retry evidence](https://github.com/hpoenixf/agent-engineering-suite/pull/26). 核对两次失败与重试后的复核决定。 |
+| [BL-101 · Local installation / 本地安装](https://github.com/hpoenixf/agent-engineering-suite/pull/2) | verified · package maintainer / 打包维护者 | The local preview passed the six-version matrix in #2. 六个 Node 版本通过本地包安装检查，完整构建保留原环境要求。 |
+| [BL-102 · Shared files / 多人写入](https://github.com/hpoenixf/agent-engineering-suite/issues/4) | verified · workflow maintainer / 工作流维护者 | Review [the scope comparison](https://github.com/hpoenixf/agent-engineering-suite/pull/24) alongside the [exercise](docs/handoff.md). 源码 CLI 已提供 work 命令，仍需人工确认认领是否有效。 |
+| [BL-103 · Reviewed retry / 失败后复核](https://github.com/hpoenixf/agent-engineering-suite/issues/5) | verified · Spec Flow and History maintainers / 证据与历史维护者 | Review the [retained retry evidence](https://github.com/hpoenixf/agent-engineering-suite/pull/26). 核对两次失败与重试后的复核决定。 |
 
 BL-102 and BL-103 can start independently of BL-101 and of each other. 两个案例互不阻塞，也不用等 npm 发布。
 
@@ -30,9 +30,9 @@ BL-102 and BL-103 can start independently of BL-101 and of each other. 两个案
 
 ## Delivery and operations / 交付与运维
 
-These are planning targets. BL-104 through BL-108 have offline prototypes under review. BL-109 and BL-110 remain candidates. Its linked issue carries the acceptance criteria, example and review owner. The first stops are local packaging (v0.1, BL-101), handoff (v0.2, BL-102) and evidence review (v0.3, BL-103). Public distribution requires a separate release decision.
+These are planning targets. BL-104 through BL-108 have offline examples on main. BL-109 and BL-110 remain candidates. Its linked issue carries the acceptance criteria, example and review owner. The first stops are local packaging (v0.1, BL-101), handoff (v0.2, BL-102) and evidence review (v0.3, BL-103). Public distribution requires a separate release decision.
 
-版本号用于讨论先后顺序。BL-104 至 BL-108 的离线原型待评审，BL-109 与 BL-110 仍为候选，点开可查看验收标准、案例和负责角色。本地打包、协作和复核依次对应 v0.1、v0.2、v0.3。发版仍需单独确认。
+版本号用于讨论先后顺序。BL-104 至 BL-108 的离线示例已进入主分支，BL-109 与 BL-110 仍为候选，点开可查看验收标准、案例和负责角色。本地打包、协作和复核依次对应 v0.1、v0.2、v0.3。发版仍需单独确认。
 
 | Target / 目标 | Priority | Scope / 范围 | First observation / 从哪里开始 |
 |---|---|---|---|
@@ -44,14 +44,24 @@ These are planning targets. BL-104 through BL-108 have offline prototypes under 
 | Later | P2 | [BL-109 · Engineering review / 研发复盘](https://github.com/hpoenixf/agent-engineering-suite/issues/15) | Explain one delay from recorded events. 用实际记录区分等待与返工。 |
 | v1.0 | P1 | [BL-110 · Portability / 可复用性](https://github.com/hpoenixf/agent-engineering-suite/issues/16) | Document adoption by two projects outside Fundlix. 记录两个外部项目的使用限制和改进。 |
 
-## Try the prototypes / 试用待评审原型
+<a id="checkout-examples"></a>
 
-Open each example at its own revision. These are independent review branches. Each works independently without a live account. 请从对应的提交查看和试用，当前主分支尚未包含这些示例。
+## Try the merged examples / 试用主分支示例
 
-- [Two writers, one shared file](https://github.com/hpoenixf/agent-engineering-suite/tree/810a776fd772f043ffb40d57c5d565de5edc032a/examples/work-overlap) · Compare declared scopes, then change one base revision. 基线不一致时应保留未知。
-- [One score, two candidates](https://github.com/hpoenixf/agent-engineering-suite/tree/4e6481bd90f0a35bef99a5267cfc5da0c6c94c7c/examples/release-evidence) · Compare the fictional rollout with the Fundlix 1.4.4 records. 两次公开评测得分相同，提交不同，无法由此判断线上版本。
-- [Incidents and recovery](https://github.com/hpoenixf/agent-engineering-suite/tree/d09fef1b82dfadb2674fed5a3a110e87ea56db09/examples/ops) · Identify the outstanding job and check whether its saved result is readable. 报告可读不代表可以重发。
-- [Contribution availability](https://github.com/hpoenixf/agent-engineering-suite/tree/5064c4269dcc72fd8a6c37285a6fbdef8fc20ebd/examples/contribution-availability) · Check open PRs and comments even when no one is assigned. 未分配负责人时，仍需检查认领留言与已有 PR。
+Run from a checkout on Node 26.11.1–26.x. The local npm preview includes Spec Flow only. 在源码目录运行，无需联网。独立 npm 预览包只包含 Spec Flow。
+
+```sh
+node bin/agent-engineering-suite.mjs --help
+node bin/agent-engineering-suite.mjs release examples/release-evidence/fundlix-1.4.4.json
+node bin/agent-engineering-suite.mjs incident examples/ops/window.json
+node bin/agent-engineering-suite.mjs recovery examples/ops/restart.json
+```
+
+- [Two writers, one shared file](examples/work-overlap/README.md) · Compare declared scopes, then change one base revision. 基线不一致时应保留未知。
+- [One score, two candidates](examples/release-evidence/README.md) · Compare the fictional rollout with the Fundlix 1.4.4 records. 两次公开评测得分相同，提交不同，无法由此判断线上版本。
+- [Incidents and recovery](examples/ops/README.md) · Identify the outstanding job and check whether its saved result is readable. 报告可读不代表可以重发。
+- [Contribution availability](examples/contribution-availability/README.md) · Check open PRs and comments even when no one is assigned. 未分配负责人时，仍需检查认领留言与已有 PR。
+- [Time to first human review](examples/review-wait/README.md) · Thanks to Ankit Pandit for [#25](https://github.com/hpoenixf/agent-engineering-suite/pull/25), addressing [#23](https://github.com/hpoenixf/agent-engineering-suite/issues/23). 首次人工评审等待时间示例单独列出未评审与无效记录。
 
 ## Open contributions / 开放认领
 
@@ -74,3 +84,4 @@ This file records status. Use [the backlog workflow](skills/aes-roadmap/referenc
 | 2026-12-19 | Release and operations maintainers / 发布与运维维护者 | BL-103–105 candidate → evaluated → ready_for_proposal → spec_draft → implementing. The linked issues scope the checks. [#26](https://github.com/hpoenixf/agent-engineering-suite/pull/26) at 4e6481b provides a shared input contract and nine offline checks. Review and acceptance remain open. 共用一份记录，未验证线上状态。 |
 | 2026-12-19 | Operations maintainer / 运维维护者 | BL-106–107 candidate → evaluated → ready_for_proposal → spec_draft → implementing. [#27](https://github.com/hpoenixf/agent-engineering-suite/pull/27) at d09fef1 covers scoped incident snapshots and recovery checks. Review remains open. 离线演练通过，未连接生产。 |
 | 2026-12-19 | Community maintainer / 社区维护者 | BL-108 candidate → evaluated → ready_for_proposal → spec_draft → implementing. [#28](https://github.com/hpoenixf/agent-engineering-suite/pull/28) at 5064c42 covers explicit claims, PRs and handbacks. Seven offline checks passed. 仅核对人工标注的快照，不自动认领。 |
+| 2026-12-19 | Suite maintainers / 维护者 | BL-101–108 implementing → verified for the offline scope at [784b8bf](https://github.com/hpoenixf/agent-engineering-suite/commit/784b8bf113c28a371dec50f755662b22000b8360). 49 checks, 9-module validation and a local installation passed on Node 26.15.1. No live environment or external adoption verified. 离线范围已核对，保留正式验收与跨项目验证。 |

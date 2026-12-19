@@ -22,6 +22,8 @@ This runs the actual `spec-flow` linter against a fictional checked-off task, an
 
 [Fundlix](https://github.com/hpoenixf/fundlix) is the application; use this suite to plan and review engineering changes. Use [Fundlix Eval](https://github.com/hpoenixf/fundlix-eval) to evaluate saved agent answers. The three projects are complementary, not installation dependencies.
 
+[Try the checkout commands and community examples](ROADMAP.md#checkout-examples)
+
 ## Modules
 
 | Module | Actual delivery |
