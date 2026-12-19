@@ -17,8 +17,8 @@ Observed 2026-12-19 UTC at [3641b11](https://github.com/hpoenixf/agent-engineeri
 | ID · scope / 范围 | State · review owner / 验收角色 | Dependency and next step / 依赖与下一步 |
 |---|---|---|
 | [BL-101 · Local installation / 本地安装](https://github.com/hpoenixf/agent-engineering-suite/pull/2) | implementing · package maintainer / 打包维护者 | Review the preview matrix in #2 before changing compatibility guidance. 先复核已有 PR，完整构建的环境单独记录。 |
-| [BL-102 · Shared files / 多人写入](https://github.com/hpoenixf/agent-engineering-suite/issues/4) | spec_draft · workflow maintainer / 工作流维护者 | Review [the draft example](https://github.com/hpoenixf/agent-engineering-suite/pull/24) alongside the [exercise](docs/handoff.md). 先评审输入输出与未知情况，尚未接入 CLI。 |
-| [BL-103 · Reviewed retry / 失败后复核](https://github.com/hpoenixf/agent-engineering-suite/issues/5) | candidate · Spec Flow and History maintainers / 证据与历史维护者 | Map a retry to the [sample task](skills/aes-spec-flow/toolkit/examples/changes/example/tasks.md). 先复用现有记录格式，保留两次观察。 |
+| [BL-102 · Shared files / 多人写入](https://github.com/hpoenixf/agent-engineering-suite/issues/4) | implementing · workflow maintainer / 工作流维护者 | Review [the scope comparison](https://github.com/hpoenixf/agent-engineering-suite/pull/24) alongside the [exercise](docs/handoff.md). 先评审输入输出与未知情况，尚未接入 CLI。 |
+| [BL-103 · Reviewed retry / 失败后复核](https://github.com/hpoenixf/agent-engineering-suite/issues/5) | implementing · Spec Flow and History maintainers / 证据与历史维护者 | Review the [retained retry evidence](https://github.com/hpoenixf/agent-engineering-suite/pull/26). 核对两次失败与重试后的复核决定。 |
 
 BL-102 and BL-103 can start independently of BL-101 and of each other. 两个案例互不阻塞，也不用等 npm 发布。
 
@@ -30,11 +30,11 @@ BL-102 and BL-103 can start independently of BL-101 and of each other. 两个案
 
 ## Delivery and operations / 交付与运维
 
-These are planning targets. Each item below starts as a candidate. Its linked issue carries the acceptance criteria, example and review owner. The first stops are local packaging (v0.1, BL-101), handoff (v0.2, BL-102) and evidence review (v0.3, BL-103). Public distribution requires a separate release decision.
+These are planning targets. BL-104 and BL-105 share an offline prototype. The later items are candidates. Its linked issue carries the acceptance criteria, example and review owner. The first stops are local packaging (v0.1, BL-101), handoff (v0.2, BL-102) and evidence review (v0.3, BL-103). Public distribution requires a separate release decision.
 
-版本号用于讨论先后顺序。以下事项均为候选，点开可查看验收标准、案例和负责角色。本地打包、协作和复核依次对应 v0.1、v0.2、v0.3。发版仍需单独确认。
+版本号用于讨论先后顺序。BL-104 与 BL-105 共享一个离线原型，其余事项仍为候选，点开可查看验收标准、案例和负责角色。本地打包、协作和复核依次对应 v0.1、v0.2、v0.3。发版仍需单独确认。
 
-| Target / 目标 | Priority | Candidate / 候选 | First observation / 从哪里开始 |
+| Target / 目标 | Priority | Scope / 范围 | First observation / 从哪里开始 |
 |---|---|---|---|
 | v0.3 | P0 | [BL-104 · Release evidence / 发布依据](https://github.com/hpoenixf/agent-engineering-suite/issues/10) | Reconcile candidate and artifact. 识别用错版本的预发记录。 |
 | v0.4 | P0 | [BL-105 · Runtime inventory / 运行版本](https://github.com/hpoenixf/agent-engineering-suite/issues/11) | Compare each service against BL-104. 单独核对 Web、Worker、定时服务。 |
@@ -43,6 +43,13 @@ These are planning targets. Each item below starts as a candidate. Its linked is
 | v0.5 | P1 | [BL-108 · Contributor coordination / 社区协作](https://github.com/hpoenixf/agent-engineering-suite/issues/14) | Reconcile claims and active PRs. 识别未分配但已有人接手的事项。 |
 | Later | P2 | [BL-109 · Engineering review / 研发复盘](https://github.com/hpoenixf/agent-engineering-suite/issues/15) | Explain one delay from recorded events. 用实际记录区分等待与返工。 |
 | v1.0 | P1 | [BL-110 · Portability / 可复用性](https://github.com/hpoenixf/agent-engineering-suite/issues/16) | Document adoption by two projects outside Fundlix. 记录两个外部项目的使用限制和改进。 |
+
+## Try the prototypes / 试用待评审原型
+
+Open each example at its own revision. These are independent review branches. Neither requires the other or a live account. 请从对应的提交查看和试用，当前主分支尚未包含这些示例。
+
+- [Two writers, one shared file](https://github.com/hpoenixf/agent-engineering-suite/tree/810a776fd772f043ffb40d57c5d565de5edc032a/examples/work-overlap) · Compare declared scopes, then change one base revision. 基线不一致时应保留未知。
+- [One score, two candidates](https://github.com/hpoenixf/agent-engineering-suite/tree/4e6481bd90f0a35bef99a5267cfc5da0c6c94c7c/examples/release-evidence) · Compare the fictional rollout with the Fundlix 1.4.4 records. 两次公开评测得分相同，提交不同，无法由此判断线上版本。
 
 ## Open contributions / 开放认领
 
@@ -61,3 +68,5 @@ This file records status. Use [the backlog workflow](skills/aes-roadmap/referenc
 | 2026-12-19 | Suite maintainers / 维护者 | Initial observation at 3641b11. [#2](https://github.com/hpoenixf/agent-engineering-suite/pull/2) contains implementation and outstanding review. [#4](https://github.com/hpoenixf/agent-engineering-suite/issues/4) and [#5](https://github.com/hpoenixf/agent-engineering-suite/issues/5) propose independent exercises. 首次记录，尚未验收。 |
 | 2026-12-19 | Workflow maintainer / 工作流维护者 | BL-102 candidate → evaluated → ready_for_proposal → spec_draft. [Scope and acceptance](https://github.com/hpoenixf/agent-engineering-suite/issues/4) limit the proposal to declared files at one revision. [Draft](https://github.com/hpoenixf/agent-engineering-suite/pull/24) records inputs and examples. 待评审，尚未验收。 |
 | 2026-12-19 | Suite maintainers / 维护者 | Recorded BL-104–110 as candidates at the baseline above. See [#3](https://github.com/hpoenixf/agent-engineering-suite/issues/3) and the linked individual scopes. 交付、运维和跨项目验证进入候选池。 |
+| 2026-12-19 | Workflow maintainer / 工作流维护者 | BL-102 spec_draft → implementing. [#24](https://github.com/hpoenixf/agent-engineering-suite/pull/24) at 810a776 passed three offline checks. Review of the declaration contract remains open. 三项离线检查通过，仍待评审。 |
+| 2026-12-19 | Release and operations maintainers / 发布与运维维护者 | BL-103–105 candidate → evaluated → ready_for_proposal → spec_draft → implementing. The linked issues scope the checks. [#26](https://github.com/hpoenixf/agent-engineering-suite/pull/26) at 4e6481b provides a shared input contract and nine offline checks. Review and acceptance remain open. 共用一份记录，未验证线上状态。 |
