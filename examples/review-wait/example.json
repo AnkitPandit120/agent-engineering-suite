@@ -1,0 +1,18 @@
+[
+  {
+    "openedAt": "2026-01-01T10:00:00Z",
+    "reviews": [
+      {"kind": "review", "actor": "human", "submittedAt": "2026-01-01T11:00:00Z"},
+      {"kind": "comment", "actor": "bot", "submittedAt": "2026-01-01T10:01:00Z"},
+      {"kind": "review", "actor": "human", "submittedAt": "2026-01-01T10:30:00Z"}
+    ]
+  },
+  {
+    "openedAt": "2026-01-01T10:00:00Z",
+    "reviews": [{"kind": "review", "actor": "bot", "submittedAt": "2026-01-01T10:05:00Z"}]
+  },
+  {
+    "openedAt": "2026-01-01T10:00:00Z",
+    "reviews": [{"kind": "review", "actor": "human", "submittedAt": "2026-01-01T09:50:00Z"}]
+  }
+]
