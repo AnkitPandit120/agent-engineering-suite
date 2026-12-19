@@ -11,7 +11,7 @@ const previewNode = '>=22 <23 || >=24 <25 || >=26.11.1 <27';
 const inputs = {
   'LICENSE': 'LICENSE',
   'README.md': 'packaging/npm/README.md',
-  'bin/agent-engineering-suite.mjs': 'bin/agent-engineering-suite.mjs',
+  'bin/agent-engineering-suite.mjs': 'bin/spec-flow.mjs',
 };
 for (const name of [
   'LICENSE', 'NOTICE.md', 'bin/spec-evidence.mjs', 'src/evidence.mjs', 'examples/check.txt',
