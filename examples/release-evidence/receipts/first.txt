@@ -1,0 +1,6 @@
+Fictional receipt for report-loader task 1.1
+id = first
+revision = bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+sha256 = bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+result = fail
+summary = The process could not load a package through the configured mount.

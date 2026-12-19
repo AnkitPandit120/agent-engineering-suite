@@ -1,0 +1,6 @@
+Fictional receipt for report-loader task 1.1
+id = previous
+revision = aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+sha256 = aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+result = fail
+summary = The package was absent from the final image.

@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "target": {
+    "revision": "a023bcdca81accf7d2ea140f5350664bfbf6937c",
+    "sha256": null,
+    "source": "https://github.com/hpoenixf/fundlix/releases/tag/v1.4.4"
+  },
+  "stage": [
+    {
+      "id": "earlier-candidate",
+      "revision": "ae642528fcd34e3cd016de4e87a3e2de2d2a8728",
+      "sha256": null,
+      "source": "https://github.com/hpoenixf/fundlix/blob/c55ab4798396b3fd8a3c59ba65ee8d707aefda84/docs/handoffs/v1.4.4-release-preflight.md",
+      "result": "unrated",
+      "summary": "10 sent, 10 original answers, 9 passed. No release verdict inferred."
+    },
+    {
+      "id": "release-candidate",
+      "revision": "a023bcdca81accf7d2ea140f5350664bfbf6937c",
+      "sha256": null,
+      "source": "https://github.com/hpoenixf/fundlix/releases/tag/v1.4.4",
+      "result": "unrated",
+      "summary": "10 sent, 10 original answers, 9 passed. No release verdict inferred."
+    }
+  ],
+  "decision": null,
+  "runtime": {
+    "environment": "production",
+    "asOf": "2026-12-19T12:00:00Z",
+    "maxAgeSeconds": 600,
+    "services": [
+      "web",
+      "worker",
+      "scheduler"
+    ],
+    "observations": []
+  }
+}
