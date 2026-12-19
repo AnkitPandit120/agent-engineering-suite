@@ -2,6 +2,8 @@
 
 [简体中文](README.zh-CN.md)
 
+[Roadmap](ROADMAP.md) · [Two writers, one file](docs/handoff.md) · [First contributions](CONTRIBUTING.md)
+
 [Read the complete introduction](https://hpoenixf.com/eff-agent-article/en/articles/agent-engineering-suite) · [中文介绍](https://hpoenixf.com/eff-agent-article/articles/agent-engineering-suite)
 
 A task is marked done. Does the cited evidence file exist? **Agent Engineering Suite** gives people and coding agents standalone tools for questions like this. Start with one read-only check; add a Skill or plugin only if you need it.
@@ -24,15 +26,15 @@ This runs the actual `spec-flow` linter against a fictional checked-off task, an
 
 | Module | Actual delivery |
 |---|---|
-| spec-flow | Original structural evidence CLI, schema/tests and lifecycle skill |
-| history | Original decision-history CLI, protected manual notes and reusable views |
-| architecture | Owner/deletion, contract, lifecycle and hotspot audits; report guidance |
-| grilling | Consequential design-tree decisions and delivery staging |
-| code-review | Independent standards and originating-spec review axes |
-| docs-maintenance | Canonical-source sync and authorization-aware cleanup planning |
-| maturity | Generic rubric plus optional generic 24/28/16 calculators; no private scores |
-| roadmap | Independent evidence-linked ownership, dependency and status tracking |
-| workflow | Optional routing plus acceptance/release/handoff templates |
+| [spec-flow](skills/aes-spec-flow/SKILL.md) | Original structural evidence CLI, schema/tests and lifecycle skill |
+| [history](skills/aes-history/SKILL.md) | Original decision-history CLI, protected manual notes and reusable views |
+| [architecture](skills/aes-architecture/SKILL.md) | Owner/deletion, contract, lifecycle and hotspot audits; report guidance |
+| [grilling](skills/aes-grilling/SKILL.md) | Consequential design-tree decisions and delivery staging |
+| [code-review](skills/aes-code-review/SKILL.md) | Independent standards and originating-spec review axes |
+| [docs-maintenance](skills/aes-docs-maintenance/SKILL.md) | Canonical-source sync and authorization-aware cleanup planning |
+| [maturity](skills/aes-maturity/SKILL.md) | Generic rubric plus optional generic 24/28/16 calculators; no private scores |
+| [roadmap](skills/aes-roadmap/SKILL.md) | Independent evidence-linked ownership, dependency and status tracking |
+| [workflow](skills/aes-workflow/SKILL.md) | Optional routing plus acceptance/release/handoff templates |
 
 ## Install a Codex plugin
 
