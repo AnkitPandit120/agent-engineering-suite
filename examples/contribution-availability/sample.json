@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "issues": [
+    {
+      "number": 101, "complete": true, "stale": false,
+      "assignees": [], "events": [], "openPRs": []
+    },
+    {
+      "number": 102, "complete": true, "stale": false,
+      "assignees": [],
+      "events": [{"comment": 201, "author": "writer-a", "action": "claim"}],
+      "openPRs": [{"number": 301, "author": "writer-a"}]
+    },
+    {
+      "number": 103, "complete": true, "stale": false,
+      "assignees": ["writer-b"],
+      "events": [{"comment": 202, "author": "writer-a", "action": "claim"}],
+      "openPRs": []
+    },
+    {
+      "number": 104, "complete": true, "stale": false,
+      "assignees": [],
+      "events": [
+        {"comment": 203, "author": "writer-c", "action": "claim"},
+        {"comment": 204, "author": "writer-c", "action": "handback"}
+      ],
+      "openPRs": []
+    }
+  ]
+}
