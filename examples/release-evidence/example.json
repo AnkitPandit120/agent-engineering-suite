@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "target": {
+    "revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "source": "fictional/build-b"
+  },
+  "stage": [
+    {
+      "id": "previous",
+      "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "source": "receipts/previous.txt",
+      "result": "fail",
+      "summary": "The package was absent from the final image."
+    },
+    {
+      "id": "first",
+      "revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "source": "receipts/first.txt",
+      "result": "fail",
+      "summary": "The process could not load a package through the configured mount."
+    },
+    {
+      "id": "retry",
+      "revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "source": "receipts/retry.txt",
+      "result": "pass",
+      "summary": "Fresh environment loaded the same image after correcting the mount."
+    }
+  ],
+  "decision": {
+    "revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "source": "history.md",
+    "runId": "retry",
+    "verdict": "accept",
+    "reviewer": "sample-reviewer",
+    "reason": "Verified the corrected mount with the same image."
+  },
+  "runtime": {
+    "environment": "production",
+    "asOf": "2026-01-01T12:00:00Z",
+    "maxAgeSeconds": 600,
+    "services": [
+      "web",
+      "worker",
+      "scheduler"
+    ],
+    "observations": [
+      {
+        "environment": "production",
+        "service": "web",
+        "observedAt": "2026-01-01T11:57:00Z",
+        "revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "source": "fictional/web"
+      },
+      {
+        "environment": "production",
+        "service": "worker",
+        "observedAt": "2026-01-01T11:52:00Z",
+        "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "source": "fictional/worker"
+      }
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+Fictional receipt for report-loader task 1.1
+id = retry
+revision = bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+sha256 = bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+result = pass
+summary = Fresh environment loaded the same image after correcting the mount.
